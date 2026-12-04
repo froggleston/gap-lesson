@@ -116,6 +116,7 @@ jobs:
       - name: "Mark Repository as Safe"
         run: |
           git config --global --add safe.directory $(pwd)
+          export LC_ALL=""
         shell: bash
 
       - name: "Run Container and Build Site"
