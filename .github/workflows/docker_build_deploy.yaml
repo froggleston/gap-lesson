@@ -61,7 +61,7 @@ jobs:
         id: build-check
         uses: carpentries/actions/build-preflight@v1
         with:
-          WORKBENCH_TAG: ${{ vars.WORKBENCH_TAG }}        
+          WORKBENCH_TAG: ${{ vars.WORKBENCH_TAG }}
 
       - name: "Checkout Lesson"
         if: steps.build-check.outputs.do-build == 'true'
@@ -118,7 +118,6 @@ jobs:
       - name: "Mark Repository as Safe"
         run: |
           git config --global --add safe.directory $(pwd)
-          unset LC_ALL
         shell: bash
 
       - name: "Run Container and Build Site"
